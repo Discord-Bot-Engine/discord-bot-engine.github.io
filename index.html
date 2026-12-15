@@ -1,264 +1,178 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/x-icon" href="favicon.webp" />
-
-    <title>Discord Bot Engine – No-Code Bot Builder</title>
-    <meta
-      name="description"
-      content="Discord Bot Engine is a no-code platform that lets you create powerful Discord bots with ease. Build, customize, and enhance bots with a visual editor, live debugger, dashboard, and plugin marketplace."
-    />
-    <meta
-      name="keywords"
-      content="Discord Bot Engine, Discord bots, no-code editor, visual editor, live debugger, bot dashboard, plugin marketplace, Discord automation, community builders, bot creation, server admins, creators, Discord platform, no-code platform"
-    />
-    <meta
-      name="google-site-verification"
-      content="eJWcM6YLyKfAFdKYOLYclO2F9e0Hz5_fuCXSdKOcWtA"
-    />
-    <meta name="msvalidate.01" content="82E0CECE312678AEECCB74254F59EFA9" />
-    <meta
-      property="og:title"
-      content="Discord Bot Engine – No-Code Bot Builder"
-    />
-    <meta
-      property="og:description"
-      content="Create powerful Discord bots without coding. Use our visual editor, live debugger, dashboard, and plugin marketplace to enhance your server."
-    />
-    <meta property="og:image" content="favicon.webp" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://discord-bot-engine.github.io/" />
-
-    <!-- Preload font for faster LCP -->
-    <link
-      rel="preload"
-      href="JetBrainsMono.ttf"
-      as="font"
-      type="font/ttf"
-      crossorigin
-    />
-
-    <!-- Inline critical CSS for hero section -->
-    <style>
-      @font-face {
-        font-family: "JetBrains Mono";
-        src: local("JetBrains Mono"), url("JetBrainsMono.ttf");
-        font-display: swap;
-      }
-
-      body {
-        margin: 0;
-        padding: 0;
-        font-family: "JetBrains Mono", sans-serif;
-        color: oklch(0.71 0.02 261.33);
-      }
-
-      #hero {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        gap: 3rem;
-        padding: 7em 12em;
-        background-color: #111826;
-        color: oklch(0.71 0.02 261.33);
-      }
-
-      #hero h1 {
-        font-size: 2rem;
-        color: oklch(0.93 0.01 261.82);
-        margin: 0 0 1rem 0;
-      }
-
-      #hero p {
-        line-height: 1.5;
-      }
-
-      #buy,
-      #join,
-      #youtube {
-        font-size: 1rem;
-        display: inline-block;
-        text-decoration: none;
-        color: oklch(0.93 0.01 261.82);
-        border-radius: 0.3em;
-        padding: 0.7em 1em;
-        cursor: pointer;
-        border: none;
-        outline: none;
-        margin-top: 0.3rem;
-      }
-
-      #buy {
-        background-color: oklch(0.63 0.2 8.73);
-      }
-
-      #join {
-        background-color: oklch(0.3729 0.0306 259.7328);
-      }
-
-      #youtube {
-        background-color: oklch(0.63 0.25 20.15);
-      }
-
-      #logo {
-        max-width: 256px;
-        max-height: 256px;
-        width: 100%;
-        height: auto;
-        object-fit: contain;
-      }
-
-      @media (max-width: 1000px) {
-        #hero {
-          flex-direction: column;
-          padding: 3em 2em;
-        }
-      }
-    </style>
-
-    <!-- Load full CSS asynchronously for other sections -->
-    <link
-      rel="preload"
-      href="index.css"
-      as="style"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <noscript><link rel="stylesheet" href="index.css" /></noscript>
-  </head>
-  <body>
-    <header>
-      <section id="hero">
-        <div>
-          <h1>Discord Bot Engine</h1>
-          <h3>Turn your Discord bot ideas into reality in minutes.</h3>
-          <p>
-            Discord Bot Engine is an app built to make creating Discord bots
-            simple, flexible, and enjoyable. Designed with creators and
-            community builders in mind, it streamlines the process of turning
-            ideas into fully functional bots that enhance engagement and bring
-            personality to any server. With an emphasis on accessibility and
-            control, Discord Bot Engine offers a clean, intuitive experience
-            that empowers anyone to design unique automations and interactions
-            with no coding knowledge required. It’s a practical,
-            creator-friendly solution for those who want powerful bots.
-          </p>
-          <a
-            id="buy"
-            target="_blank"
-            href="https://store.steampowered.com/app/4328120/Discord_Bot_Engine/"
-            >Buy App</a
-          >
-          <a id="join" target="_blank" href="https://discord.gg/wNCFpR6JJX"
-            >Join Discord Server</a
-          >
-          <a id="youtube" target="_blank" href="https://www.youtube.com/@DBEDev"
-            >View YouTube Channel</a
-          >
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discord Bot Engine | Visual Discord Bot Maker for PC & Mac</title>
+  <meta name="description" content="Build a Discord bot without code. Start with a template, test commands locally, and run music, private tickets and moderation across your servers.">
+  <link rel="canonical" href="https://discord-bot-engine.github.io/">
+  <meta name="google-site-verification" content="eJWcM6YLyKfAFdKYOLYclO2F9e0Hz5_fuCXSdKOcWtA">
+  <meta name="msvalidate.01" content="82E0CECE312678AEECCB74254F59EFA9">
+  <meta name="theme-color" content="#0c0f1b">
+  <meta property="og:url" content="https://discord-bot-engine.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Discord Bot Engine | Visual Discord Bot Maker for PC & Mac">
+  <meta property="og:description" content="Build a Discord bot without code. Start with a template, test commands locally, and run music, private tickets and moderation across your servers.">
+  <meta property="og:image" content="https://discord-bot-engine.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Discord Bot Engine visual bot builder">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/mark.png" type="image/png">
+  <link rel="preload" href="assets/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="index.css">
+  <script defer src="site.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Discord Bot Engine","url":"https://discord-bot-engine.github.io/","operatingSystem":"Windows, macOS, Linux","applicationCategory":"DeveloperApplication","softwareVersion":"2.0.0","description":"Build a Discord bot without code. Start with a template, test commands locally, and run music, private tickets and moderation across your servers.","downloadUrl":"https://store.steampowered.com/app/4328120/Discord_Bot_Engine/","screenshot":"https://discord-bot-engine.github.io/assets/editor.webp","image":"https://discord-bot-engine.github.io/assets/share.jpg"}</script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+  <a class="brand" href="#top"><img alt="" width="40" height="40" src="assets/mark.png">Discord Bot Engine</a>
+  <nav aria-label="Main" id="nav">
+    <a href="#editor">Editor</a>
+    <a href="#templates">Templates</a>
+    <a href="#guides">Guides</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <div class="social">
+    <a aria-label="YouTube channel" href="https://www.youtube.com/@DBEDev"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor" stroke="none"/><path d="M10 8.6v6.8l5.8-3.4Z" stroke="none" fill="#101321"/></svg></a>
+    <a aria-label="Discord community" href="https://discord.gg/wNCFpR6JJX"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M5 4.7 9 3l.8 1.8a17 17 0 0 1 4.4 0L15 3l4 1.7c2 2.8 3.9 7 4 12.6a15 15 0 0 1-5.8 3L16 18.2l2.4-1.6-.6-.4a13.6 13.6 0 0 1-11.6 0l-.6.4L8 18.2l-1.2 2.1a15 15 0 0 1-5.8-3C1.1 11.7 3 7.5 5 4.7Z"/><g fill="#101321" stroke="none"><ellipse cx="8.4" cy="12" rx="1.8" ry="2.2"/><ellipse cx="15.6" cy="12" rx="1.8" ry="2.2"/></g></svg></a>
+  </div>
+  <a class="buy" href="https://store.steampowered.com/app/4328120/Discord_Bot_Engine/?utm_source=website&amp;utm_medium=web&amp;utm_campaign=bot_builder&amp;utm_content=header"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="11" fill="currentColor"/><g stroke="var(--btn,#111422)" stroke-width="1.7"><circle cx="15.6" cy="8.6" r="4.3"/><circle cx="15.6" cy="8.6" r="1.45" fill="var(--btn,#111422)"/><circle cx="8.7" cy="16.4" r="2.85"/><path stroke-width="2.5" d="M1 13.2l7.8 3.2m1.3-2.7 2-3.1m-.6 5 3.4-2.6"/></g></svg>Get on Steam</a>
+  <button class="toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></header>
+<main id="content">
+  <section class="hero">
+    <div class="wrap intro">
+      <div class="intro-copy">
+        <h1>Build your own<br>Discord bot.<br><em>No code needed.</em></h1>
+        <p>Connect actions, test commands and run a bot that fits your server. Start with a template or build from scratch.</p>
+        <div class="buttons">
+          <a class="buy" href="https://store.steampowered.com/app/4328120/Discord_Bot_Engine/?utm_source=website&amp;utm_medium=web&amp;utm_campaign=bot_builder&amp;utm_content=hero"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="11" fill="currentColor"/><g stroke="var(--btn,#111422)" stroke-width="1.7"><circle cx="15.6" cy="8.6" r="4.3"/><circle cx="15.6" cy="8.6" r="1.45" fill="var(--btn,#111422)"/><circle cx="8.7" cy="16.4" r="2.85"/><path stroke-width="2.5" d="M1 13.2l7.8 3.2m1.3-2.7 2-3.1m-.6 5 3.4-2.6"/></g></svg>Get it on Steam</a>
+          <a class="watch" href="assets/tour.mp4" data-video><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7Q6 3.3 7.6 4.2L20 11.5q1 .6 0 1.2L7.5 20Q6 20.8 6 19Z" fill="currentColor" stroke="none"/></svg> Watch trailer</a>
         </div>
-        <img
-          width="256"
-          height="256"
-          id="logo"
-          src="favicon.webp"
-          alt="Discord Bot Engine Logo"
-        />
-      </section>
-    </header>
-
-    <main>
-      <section id="no-code-editor">
-        <div>
-          <h2>No-Code Editor</h2>
-          <p>
-            The no-code editor makes building Discord bots accessible to
-            everyone by turning complex logic into a clear, visual workflow.
-            Instead of writing code, you can create and organize your bot’s
-            behavior using an intuitive interface that feels simple yet
-            powerful. Each action and trigger is represented visually, allowing
-            you to define how your bot responds to messages, commands, or
-            specific conditions with ease.
-          </p>
+        <div class="systems"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.7 10.1 3.6V11H2Zm9.6-1.3L22 2v9H11.6ZM2 12.5h8.1v7.9L2 19.3Zm9.6 0H22V22l-10.4-1.4Z" fill="currentColor" stroke="none"/></svg> Windows <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16.8 1c.2 2.5-1.6 5-4.3 5.2-.1-2.5 1.7-4.9 4.3-5.2Zm3.3 7.5a5 5 0 0 0-2.1 4 5 5 0 0 0 3 4.6c-.7 2-2.7 5.6-5 5.6-1.5 0-2.1-.9-3.8-.9-1.6 0-2.6.9-4 .9-2.5 0-6-6-6-10C2.2 8.8 4.8 6 8.1 6c1.5 0 3 1.2 4 1.2s2.7-1.2 4.4-1.2a5 5 0 0 1 3.6 2.5Z" fill="currentColor" stroke="none"/></svg> macOS <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg> Linux</div>
+      </div>
+      <div class="studio" aria-label="Interactive welcome card example">
+        <div class="grid-back"></div>
+        <div class="flow" aria-hidden="true">
+          <div class="node"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-5h4a6 6 0 0 1 6 5v2m1-15v6m-3-3h6"/></svg> Member joined</div>
+          <svg class="wire" viewBox="0 0 106 54" preserveAspectRatio="none"><path d="M0 3 H29 Q53 3 53 27 T77 51 H106"/><path class="spark" d="M0 3 H29 Q53 3 53 27 T77 51 H106"/></svg>
+          <div class="node action"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 18 4-4 3 3 6-6 4 4"/></svg> Send welcome card<span class="link-down"></span></div>
         </div>
-        <img
-          width="512"
-          height="333"
-          id="editor"
-          src="editor.webp"
-          alt="No-code editor interface for Discord bots"
-        />
-      </section>
-
-      <section id="live-debugger">
-        <div>
-          <h2>Live Debugger</h2>
-          <p>
-            The live debugger gives you real-time insight into how your bot
-            behaves, making it easier to test, refine, and perfect every
-            interaction. With support for breakpoints, you can pause execution
-            at any point to inspect the flow and see exactly what your bot is
-            doing. The variables view provides a clear, organized snapshot of
-            all active data, so you can track changes and understand the state
-            of your bot at any moment.
-          </p>
+        <div class="post">
+          <div class="sender"><img alt="" src="assets/mark.png" width="32" height="32">Campfire <span>APP</span><small># welcome</small></div>
+          <div class="sunset">
+            <span class="star" aria-hidden="true">✦</span><span class="star" aria-hidden="true">✧</span>
+            <div class="greeting">Welcome,<br><bdi id="result">Skyler!</bdi></div>
+          </div>
+          <form id="preview">
+            <label for="guest"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5H6a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-6"/><path d="m17 3 4 4-9 9-5 1 1-5z"/></svg><span class="sr">Enter a name for the welcome card</span></label>
+            <input id="guest" placeholder="Type a name" value="Skyler" maxlength="24" autocomplete="off" required>
+            <button type="submit"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7Q6 3.3 7.6 4.2L20 11.5q1 .6 0 1.2L7.5 20Q6 20.8 6 19Z" fill="currentColor" stroke="none"/></svg> Run preview</button>
+          </form>
+          <div role="status" id="status" class="sr"></div>
         </div>
-        <img
-          loading="lazy"
-          width="512"
-          height="347"
-          id="debugger"
-          src="debugger.webp"
-          alt="Live debugger showing bot behavior and variables"
-        />
-      </section>
-
-      <section id="bot-dashboard">
-        <div>
-          <h2>Bot Dashboard</h2>
-          <p>
-            The bot dashboard provides a streamlined, intuitive interface for
-            server admins to adjust your bot’s behavior. Each server can define
-            its own settings, adjusting values to match the specific needs and
-            preferences of their community. Whether it’s modifying command
-            responses, toggling features, or fine-tuning automation, every
-            change is simple to make and immediately reflected in your bot’s
-            actions.
-          </p>
-        </div>
-        <img
-          loading="lazy"
-          width="512"
-          height="291"
-          id="dashboard"
-          src="dashboard.webp"
-          alt="Bot dashboard interface for server admins"
-        />
-      </section>
-
-      <section id="plugin-marketplace">
-        <div>
-          <h2>Plugin Marketplace</h2>
-          <p>
-            The plugin marketplace is a central hub where users can discover and
-            download actions, triggers, extensions and themes created by the
-            community. It makes it easy to expand your bot’s capabilities
-            without having to create everything from scratch. Each plugin is
-            designed to integrate seamlessly, allowing you to enhance your bot’s
-            functionality and customize its behavior in new and creative ways.
-          </p>
-        </div>
-        <img
-          loading="lazy"
-          width="512"
-          height="320"
-          id="plugins"
-          src="plugins.webp"
-          alt="Plugin marketplace with community-created bot extensions"
-        />
-      </section>
-    </main>
-  </body>
-</html>
-
+        <p class="hint">Try a different name <svg viewBox="0 0 60 35" aria-hidden="true"><path d="M2 25q48 9 50-21m-9 9 9-10 5 14"/></svg></p>
+      </div>
+    </div>
+  </section>
+  <div class="metrics"><div class="wrap">
+    <div><strong>7</strong> editable templates</div>
+    <div><strong>181</strong> actions</div>
+    <div><strong>55</strong> triggers</div>
+    <div><strong>10</strong> extensions</div>
+  </div></div>
+  <section class="wrap section" id="editor">
+    <div class="eyebrow">The visual editor</div>
+    <h2>See what your bot will do.</h2>
+    <div class="walk">
+      <div class="steps">
+        <button data-step="editor" aria-pressed="true" aria-controls="shot" data-alt="An announcement command connected to two different replies."><span>01</span><b>Connect actions</b><span>Start with a slash command. Drag from a condition to a reply to choose what happens next. Project checks flag missing connections.</span></button>
+        <button data-step="tested" aria-pressed="false" aria-controls="shot" data-alt="A test result with the executed command path highlighted."><span>02</span><b>Test a command</b><span>Try /announce with sample inputs. Read the reply and follow the highlighted path without posting anything to Discord.</span></button>
+        <button data-step="variables" aria-pressed="false" aria-controls="shot" data-alt="Announcement values for a single step in a test."><span>03</span><b>Inspect a value</b><span>Select a step to see its variables. Change an input and rerun the command to check the other branch.</span></button>
+        <button data-step="debugger" aria-pressed="false" aria-controls="shot" data-alt="A live debugger breakpoint on the Store Text action."><span>04</span><b>Debug live</b><span>When your bot is connected, set a breakpoint, pause a running command and step through the actions.</span></button>
+      </div>
+      <a class="shot" id="shot" href="assets/editor.webp" data-zoom aria-label="Enlarge editor screenshot"><img alt="An announcement command connected to two different replies." src="assets/editor.webp" loading="lazy" width="1560" height="878"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6m0 6 7-7m4-4 7-7"/></svg></span></a>
+    </div>
+  </section>
+  <section class="tint" id="templates">
+    <div class="wrap section">
+      <div class="eyebrow">Templates</div><h2>Start with a working command.</h2>
+      <p class="lead">Bring several workflows into the same bot. Every step is yours to edit.</p>
+      <div class="choices" aria-label="Bot templates">
+      <button data-choice="0" aria-pressed="true" aria-controls="example-0"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4ZM15 6v2m0 3v2m0 3v2"/></svg> Ticket Desk</button>
+      <button data-choice="1" aria-pressed="false" aria-controls="example-1"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V6l12-3v12M9 10l12-3"/><ellipse cx="6" cy="17" rx="3" ry="2.7"/><ellipse cx="18" cy="15" rx="3" ry="2.7"/></svg> Music</button>
+      <button data-choice="2" aria-pressed="false" aria-controls="example-2"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-5h4a6 6 0 0 1 6 5v2m1-15v6m-3-3h6"/></svg> Welcome & Auto Roles</button>
+      <button data-choice="3" aria-pressed="false" aria-controls="example-3"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Z"/><path d="m8 11 3 3 5-5"/></svg> Moderation</button>
+      <button data-choice="4" aria-pressed="false" aria-controls="example-4"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v9l9 9 9-9-9-9Z"/><circle cx="8" cy="8" r="1.5"/></svg> Self-service Roles</button>
+      <button data-choice="5" aria-pressed="false" aria-controls="example-5"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg> Reminders</button>
+      <button data-choice="6" aria-pressed="false" aria-controls="example-6"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></svg> Audit Logging</button>
+      </div>
+      <article id="example-0" class="example">
+        <div><h3>Ticket Desk</h3><p>Open private support threads, close resolved requests and optionally save an HTML transcript for staff.</p><p>Each server can choose its own inbox in the web dashboard.</p><a class="inline" href="guides/ticket-desk.html">Read the setup guide <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div>
+        <div class="cmd"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4ZM15 6v2m0 3v2m0 3v2"/></svg><code>/ticket open</code></div>
+      </article>
+      <article id="example-1" class="example" hidden>
+        <div><h3>Music</h3><p>Queue a song from a search or YouTube link. Give members pause, resume and skip controls in their voice channel.</p><p>Playback depends on voice permissions and the external media source.</p><a class="inline" href="guides/music-bot.html">Read the setup guide <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div>
+        <div class="cmd"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V6l12-3v12M9 10l12-3"/><ellipse cx="6" cy="17" rx="3" ry="2.7"/><ellipse cx="18" cy="15" rx="3" ry="2.7"/></svg><code>/music play</code></div>
+      </article>
+      <article id="example-2" class="example" hidden>
+        <div><h3>Welcome & Auto Roles</h3><p>Greet new members by name, mention the server and give them a starter role.</p><p>The greeting is editable. Enable the Server Members intent in Discord.</p></div>
+        <div class="cmd"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-5h4a6 6 0 0 1 6 5v2m1-15v6m-3-3h6"/></svg><code>Member Joined</code></div>
+      </article>
+      <article id="example-3" class="example" hidden>
+        <div><h3>Moderation</h3><p>Let moderators time out members, lift timeouts and kick users with built-in permission and role checks.</p><p>Customize replies and choose who can use each command.</p></div>
+        <div class="cmd"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Z"/><path d="m8 11 3 3 5-5"/></svg><code>/moderation timeout</code></div>
+      </article>
+      <article id="example-4" class="example" hidden>
+        <div><h3>Self-service Roles</h3><p>Let members browse, choose and leave roles from a list you control.</p><p>Choose up to 20 eligible roles per server.</p></div>
+        <div class="cmd"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v9l9 9 9-9-9-9Z"/><circle cx="8" cy="8" r="1.5"/></svg><code>/roles join</code></div>
+      </article>
+      <article id="example-5" class="example" hidden>
+        <div><h3>Reminders</h3><p>Send a personal reminder by DM in 1 minute to 7 days. Only its creator can cancel it.</p><p>Keep the bot online and make sure members allow direct messages.</p></div>
+        <div class="cmd"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><code>/reminders add</code></div>
+      </article>
+      <article id="example-6" class="example" hidden>
+        <div><h3>Audit Logging</h3><p>Give authorized staff a private view of recent audit entries and forward selected events to a staff channel.</p><p>Choose events and a private destination for each server.</p></div>
+        <div class="cmd"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></svg><code>/audit recent</code></div>
+      </article>
+    </div>
+  </section>
+  <section class="wrap section features">
+    <div class="duo">
+      <div><div class="eyebrow">Image builder</div><h2>Make it personal.</h2>
+      <p>Turn a member’s name into an animated welcome card. Style the text, add a fade and attach the WebP to a reply.</p>
+      <button class="inline" id="replay"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7Q6 3.3 7.6 4.2L20 11.5q1 .6 0 1.2L7.5 20Q6 20.8 6 19Z" fill="currentColor" stroke="none"/></svg> Replay animation</button></div>
+      <video id="welcome" aria-label="An animated card made in Discord Bot Engine welcomes Skyler to Northwind Studio." width="960" height="540" muted playsinline preload="none" poster="assets/welcome.webp" src="assets/welcome.mp4"></video>
+    </div>
+    <div class="duo">
+      <div><div class="eyebrow">Web dashboard</div><h2>One bot, many servers.</h2><p>Give managers control over their own settings. A change to one server’s ticket inbox leaves the others untouched.</p></div>
+      <a href="assets/dashboard.webp" data-zoom class="shot" aria-label="Enlarge dashboard screenshot"><img src="assets/dashboard.webp" loading="lazy" width="1560" height="878" alt="The Ticket Desk inbox selector in the server dashboard"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6m0 6 7-7m4-4 7-7"/></svg></span></a>
+    </div>
+    <div class="duo">
+      <div><div class="eyebrow">Extensions &amp; Marketplace</div><h2>Go beyond the basics.</h2><p>Reward active members with XP, set up a starboard or create temporary voice channels. Browse plugins and themes in the Marketplace.</p></div>
+      <a class="shot" href="assets/marketplace.webp" data-zoom aria-label="Enlarge marketplace screenshot"><img src="assets/marketplace.webp" loading="lazy" width="1560" height="878" alt="The plugin marketplace with search and filtering"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6m0 6 7-7m4-4 7-7"/></svg></span></a>
+    </div>
+  </section>
+  <section class="wrap section guides" id="guides">
+    <div class="eyebrow">Guides</div><h2>Make your first bot.</h2>
+    <div class="cards"><a href="guides/first-command.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-10 12h8l-1 8 11-13h-9Z"/></svg><h3>Build your first Discord bot without code</h3><p>Start with /hello and test a personalized reply on your computer.</p><span>Read guide <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a href="guides/ticket-desk.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4ZM15 6v2m0 3v2m0 3v2"/></svg><h3>Make a Discord ticket bot</h3><p>Set up private threads, a staff inbox and optional transcripts.</p><span>Read guide <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
+    <a href="guides/music-bot.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V6l12-3v12M9 10l12-3"/><ellipse cx="6" cy="17" rx="3" ry="2.7"/><ellipse cx="18" cy="15" rx="3" ry="2.7"/></svg><h3>Build a Discord music bot</h3><p>Create a queue and control playback from a voice channel.</p><span>Read guide <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a></div>
+  </section>
+  <section class="wrap section faq" id="faq"><div><div class="eyebrow">FAQ</div><h2>Before you start</h2><a href="https://discord.gg/wNCFpR6JJX" class="inline">Join our Discord <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+    <div><details><summary>Do I need to know how to code? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>No. Start with the guided tutorial or a template, then connect actions in the editor. If you write JavaScript, you can also build your own plugins.</p></details>
+    <details><summary>Can I try a command before connecting Discord? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Yes. In the desktop app, Test trigger runs your workflow locally using editable sample inputs. It shows the actions that ran and the values they used. Test real permissions and integrations separately in a Discord test server.</p></details>
+    <details><summary>What do I need to run my bot? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Install the app through Steam on Windows 10 or later (64-bit), macOS 13.5 or later, or Linux x64. The core runtime is included. To go live, create a bot in the Discord Developer Portal, save its token privately and invite it to a server you can manage. Some plugins have extra requirements.</p></details>
+    <details><summary>Is hosting included? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>No. Your bot stays online while it runs on your computer or a server you provide. SFTP upload transfers project files to your own host. Install the dependencies there and start the bot with a compatible Node.js 24 runtime.</p></details>
+    <details><summary>Can one bot work across multiple servers? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Yes. Configure each server in the editor, or set up Discord OAuth for the web dashboard so authorized managers can choose their own settings.</p></details>
+    <details><summary>Is there a monthly fee? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Discord Bot Engine is a one-time Steam purchase. Your own hosting service or other services you choose may charge separately.</p></details></div>
+  </section>
+  <section class="end"><div class="wrap"><h2>What will your bot do?</h2><a class="buy" href="https://store.steampowered.com/app/4328120/Discord_Bot_Engine/?utm_source=website&amp;utm_medium=web&amp;utm_campaign=bot_builder&amp;utm_content=bottom"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="11" fill="currentColor"/><g stroke="var(--btn,#111422)" stroke-width="1.7"><circle cx="15.6" cy="8.6" r="4.3"/><circle cx="15.6" cy="8.6" r="1.45" fill="var(--btn,#111422)"/><circle cx="8.7" cy="16.4" r="2.85"/><path stroke-width="2.5" d="M1 13.2l7.8 3.2m1.3-2.7 2-3.1m-.6 5 3.4-2.6"/></g></svg>Get it on Steam</a><p>One-time purchase. Hosting is separate.</p></div></section>
+</main>
+<dialog id="viewer" aria-label="Media viewer"><button type="button" aria-label="Close"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14m0-14L5 19"/></svg></button><div id="media"></div></dialog>
+<footer><div class="wrap">
+  <a class="brand" href="#top"><img alt="" width="40" height="40" src="assets/mark.png">Discord Bot Engine</a>
+  <div><a href="https://discord.gg/wNCFpR6JJX">Discord</a><a href="https://www.youtube.com/@DBEDev">YouTube</a><a href="https://steamcommunity.com/app/4328120/discussions/">Support</a><a href="https://store.steampowered.com/app/4328120/Discord_Bot_Engine/?utm_source=website&amp;utm_medium=web&amp;utm_campaign=bot_builder&amp;utm_content=footer">Steam <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  <small>© 2026 DBE Dev. Discord Bot Engine is independent of Discord Inc.</small>
+</div></footer>
+</body></html>

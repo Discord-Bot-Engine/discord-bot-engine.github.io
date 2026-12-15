@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make a Discord ticket bot | Discord Bot Engine</title>
+  <meta name="description" content="Set up private threads, a staff inbox and optional transcripts.">
+  <link rel="canonical" href="https://discord-bot-engine.github.io/guides/ticket-desk.html">
+  <meta name="google-site-verification" content="eJWcM6YLyKfAFdKYOLYclO2F9e0Hz5_fuCXSdKOcWtA">
+  <meta name="msvalidate.01" content="82E0CECE312678AEECCB74254F59EFA9">
+  <meta name="theme-color" content="#0c0f1b">
+  <meta property="og:url" content="https://discord-bot-engine.github.io/guides/ticket-desk.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Make a Discord ticket bot | Discord Bot Engine">
+  <meta property="og:description" content="Set up private threads, a staff inbox and optional transcripts.">
+  <meta property="og:image" content="https://discord-bot-engine.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Discord Bot Engine visual bot builder">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/mark.png" type="image/png">
+  <link rel="preload" href="../assets/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../index.css">
+  <script defer src="../site.js"></script>
+
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><img alt="" width="40" height="40" src="../assets/mark.png">Discord Bot Engine</a>
+  <nav aria-label="Main" id="nav">
+    <a href="../#editor">Editor</a>
+    <a href="../#templates">Templates</a>
+    <a href="../#guides">Guides</a>
+    <a href="../#faq">FAQ</a>
+  </nav>
+  <div class="social">
+    <a aria-label="YouTube channel" href="https://www.youtube.com/@DBEDev"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor" stroke="none"/><path d="M10 8.6v6.8l5.8-3.4Z" stroke="none" fill="#101321"/></svg></a>
+    <a aria-label="Discord community" href="https://discord.gg/wNCFpR6JJX"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M5 4.7 9 3l.8 1.8a17 17 0 0 1 4.4 0L15 3l4 1.7c2 2.8 3.9 7 4 12.6a15 15 0 0 1-5.8 3L16 18.2l2.4-1.6-.6-.4a13.6 13.6 0 0 1-11.6 0l-.6.4L8 18.2l-1.2 2.1a15 15 0 0 1-5.8-3C1.1 11.7 3 7.5 5 4.7Z"/><g fill="#101321" stroke="none"><ellipse cx="8.4" cy="12" rx="1.8" ry="2.2"/><ellipse cx="15.6" cy="12" rx="1.8" ry="2.2"/></g></svg></a>
+  </div>
+  <a class="buy" href="https://store.steampowered.com/app/4328120/Discord_Bot_Engine/?utm_source=website&amp;utm_medium=web&amp;utm_campaign=bot_builder&amp;utm_content=guides/ticket-desk_header"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="11" fill="currentColor"/><g stroke="var(--btn,#111422)" stroke-width="1.7"><circle cx="15.6" cy="8.6" r="4.3"/><circle cx="15.6" cy="8.6" r="1.45" fill="var(--btn,#111422)"/><circle cx="8.7" cy="16.4" r="2.85"/><path stroke-width="2.5" d="M1 13.2l7.8 3.2m1.3-2.7 2-3.1m-.6 5 3.4-2.6"/></g></svg>Get on Steam</a>
+  <button class="toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></header>
+<main id="content" class="guide wrap">
+  <a class="inline" href="../#guides">← All guides</a>
+  <h1>Make a Discord ticket bot</h1>
+  <p class="lead">Set up private threads, a staff inbox and optional transcripts.</p>
+  <section><h2>1. Choose a private thread inbox</h2><p>Pick a regular text channel in a test server. Let your bot create private threads, send messages in threads and manage threads. Members need to see the inbox and send messages in threads. Staff who handle tickets need Manage Threads.</p></section>
+  <section><h2>2. Add Ticket Desk</h2><p>Select <b>Ticket Desk</b> when you create the project. For an existing bot, choose <b>Add workflows from template</b>. Configure the server and inbox in the editor, or enable dashboard setup and configure Discord OAuth in Settings.</p></section><figure><a href="../assets/dashboard.webp"><img src="../assets/dashboard.webp" width="1560" height="878" alt="A server manager picks a channel for this server’s private ticket threads."></a><figcaption>A server manager picks a channel for this server’s private ticket threads.</figcaption></figure>
+  <section><h2>3. Set each server’s destination</h2><p>For dashboard setup, start the bot and open the server as a manager with Manage Server. Select a ticket inbox and save. For editor setup, use <b>Extensions → Ticket Desk</b> to add other servers. Restart the bot after editing the extension.</p></section>
+  <section><h2>4. Check a support request</h2><p>Invite and start the bot. Try <code>/ticket help</code> and <code>/ticket open</code> with a test account. Check that staff can see the thread and an unrelated member cannot. Use <code>/ticket close</code> to lock and archive it. Close open tickets before switching inboxes.</p></section>
+  <section><h2>5. Keep transcripts only if needed</h2><p>Exports start disabled. To enable them, choose a separate private staff channel, check its permissions and allow the bot to attach files there and read history in the inbox. Tell members what you retain. A failed export does not reopen a closed ticket.</p></section>
+  <div class="buttons"><a class="buy" href="https://store.steampowered.com/app/4328120/Discord_Bot_Engine/?utm_source=website&amp;utm_medium=web&amp;utm_campaign=bot_builder&amp;utm_content=ticket-desk"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="11" fill="currentColor"/><g stroke="var(--btn,#111422)" stroke-width="1.7"><circle cx="15.6" cy="8.6" r="4.3"/><circle cx="15.6" cy="8.6" r="1.45" fill="var(--btn,#111422)"/><circle cx="8.7" cy="16.4" r="2.85"/><path stroke-width="2.5" d="M1 13.2l7.8 3.2m1.3-2.7 2-3.1m-.6 5 3.4-2.6"/></g></svg>Get it on Steam</a> <a class="inline" href="https://www.youtube.com/@DBEDev">Watch on YouTube <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  <p class="note">Keep the bot running on your own computer or host. Hosting is separate.</p>
+</main>
+<footer><div class="wrap">
+  <a class="brand" href="../"><img alt="" width="40" height="40" src="../assets/mark.png">Discord Bot Engine</a>
+  <div><a href="https://discord.gg/wNCFpR6JJX">Discord</a><a href="https://www.youtube.com/@DBEDev">YouTube</a><a href="https://steamcommunity.com/app/4328120/discussions/">Support</a><a href="https://store.steampowered.com/app/4328120/Discord_Bot_Engine/?utm_source=website&amp;utm_medium=web&amp;utm_campaign=bot_builder&amp;utm_content=footer">Steam <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  <small>© 2026 DBE Dev. Discord Bot Engine is independent of Discord Inc.</small>
+</div></footer>
+</body></html>
