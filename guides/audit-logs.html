@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set Up Discord Audit Log Alerts | Discord Bot Engine</title>
+  <meta name="description" content="Build a Discord audit log bot without code. Pick which changes reach staff, protect the log channel and let moderators look up recent entries privately.">
+  <link rel="canonical" href="https://discord-bot-engine.github.io/guides/audit-logs.html">
+  <meta name="google-site-verification" content="eJWcM6YLyKfAFdKYOLYclO2F9e0Hz5_fuCXSdKOcWtA">
+  <meta name="msvalidate.01" content="82E0CECE312678AEECCB74254F59EFA9">
+  <meta name="theme-color" content="#0c0f1b">
+  <meta property="og:url" content="https://discord-bot-engine.github.io/guides/audit-logs.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Set Up Discord Audit Log Alerts | Discord Bot Engine">
+  <meta property="og:description" content="Build a Discord audit log bot without code. Pick which changes reach staff, protect the log channel and let moderators look up recent entries privately.">
+  <meta property="og:image" content="https://discord-bot-engine.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Discord Bot Engine visual bot builder">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/mark.png" type="image/png">
+  <link rel="preload" href="../assets/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../index.css">
+  <script defer src="../site.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Send Discord audit log alerts to a private staff channel","description":"Build a Discord audit log bot without code. Pick which changes reach staff, protect the log channel and let moderators look up recent entries privately.","url":"https://discord-bot-engine.github.io/guides/audit-logs.html","mainEntityOfPage":"https://discord-bot-engine.github.io/guides/audit-logs.html","inLanguage":"en","author":{"@type":"Organization","name":"DBE Dev","url":"https://discord-bot-engine.github.io/"},"image":"https://discord-bot-engine.github.io/assets/share.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Discord Bot Engine","item":"https://discord-bot-engine.github.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://discord-bot-engine.github.io/guides/"},{"@type":"ListItem","position":3,"name":"Staff audit logs","item":"https://discord-bot-engine.github.io/guides/audit-logs.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><img alt="" width="40" height="40" src="../assets/mark.png">Discord Bot Engine</a>
+  <nav aria-label="Main" id="nav">
+    <a href="../#editor">Editor</a>
+    <a href="../#templates">Templates</a>
+    <a href="./">Guides</a>
+    <a href="../#faq">FAQ</a>
+  </nav>
+  <div class="social">
+    <a aria-label="YouTube channel" href="https://www.youtube.com/@DBEDev"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor" stroke="none"/><path d="M10 8.6v6.8l5.8-3.4Z" stroke="none" fill="#101321"/></svg></a>
+    <a aria-label="Discord community" href="https://discord.gg/wNCFpR6JJX"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M5 4.7 9 3l.8 1.8a17 17 0 0 1 4.4 0L15 3l4 1.7c2 2.8 3.9 7 4 12.6a15 15 0 0 1-5.8 3L16 18.2l2.4-1.6-.6-.4a13.6 13.6 0 0 1-11.6 0l-.6.4L8 18.2l-1.2 2.1a15 15 0 0 1-5.8-3C1.1 11.7 3 7.5 5 4.7Z"/><g fill="#101321" stroke="none"><ellipse cx="8.4" cy="12" rx="1.8" ry="2.2"/><ellipse cx="15.6" cy="12" rx="1.8" ry="2.2"/></g></svg></a>
+  </div>
+  <a class="buy" href="https://store.steampowered.com/app/4328120/Discord_Bot_Engine/?utm_source=website&amp;utm_medium=web&amp;utm_campaign=bot_builder&amp;utm_content=audit-logs_header"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="11" fill="currentColor"/><g stroke="var(--btn,#111422)" stroke-width="1.7"><circle cx="15.6" cy="8.6" r="4.3"/><circle cx="15.6" cy="8.6" r="1.45" fill="var(--btn,#111422)"/><circle cx="8.7" cy="16.4" r="2.85"/><path stroke-width="2.5" d="M1 13.2l7.8 3.2m1.3-2.7 2-3.1m-.6 5 3.4-2.6"/></g></svg>Get on Steam</a>
+  <button class="toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></header>
+<main id="content" class="guide wrap">
+  <a class="inline" href="./">← All guides</a>
+  <h1>Send Discord audit log alerts to a private staff channel</h1>
+  <p class="lead">If a channel changes overnight, staff can see who made the change and which channel it affected. Choose a different destination and set of events for each server.</p>
+  <p class="prereq">New to Discord Bot Engine? <a class="portal" href="first-command.html">Set up your first bot</a> before following these steps.</p>
+  <section id="step-1"><h2>1. Prepare a private text channel</h2><p>Create a staff text channel in your test server. Deny View Channel to @everyone and review role and member overrides so only intended staff and the bot can read it. Give the bot View Channel and Send Messages there, plus View Audit Log in the server.</p></section>
+  <section id="step-2"><h2>2. Choose which changes to forward</h2><p>Stop the bot. Open Project → <b>Add Workflows from Template</b> → Audit Logging. For an editor-only setup, turn off “Let server managers configure Audit Logging in the dashboard”. Enable Developer Mode in Discord to copy IDs. Fill First server ID and Private staff text channel ID. In Audit events, include Channel created for this test.</p></section>
+  <section id="step-3"><h2>3. Check the destination and start</h2><p>Select <b>Preview workflows</b>. Verify the channel ID, then choose Add Audit Logging workflows and Start. The Audit Log Entry Created trigger handles forwarding. For another server, add a separate entry under Extensions → Workflow Settings and restart the bot.</p></section>
+  <section id="step-4"><h2>4. Compare an alert with a private lookup</h2><p>Have an authorized manager create a test channel. Look in the staff channel for the action, entry ID, executor and target. The bot suppresses mentions. With View Audit Log, run <code>/audit recent</code> and set limit to 3. The private reply shows recent audit entries across event types. Leaving limit blank requests 10, and the allowed range is 1 to 25.</p></section>
+  <h2>Common questions</h2>
+  <details><summary>Why does /audit recent work but no alert arrives? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Check that the event is selected for this server. The workflow rechecks the staff destination before sending. If @everyone can view it or the bot loses access, check the console for a skipped alert and correct the channel permissions.</p></details>
+  <details><summary>Why do I see the same event twice? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Check Extensions → Audit Log. Installing the template leaves that separate extension unchanged. If both forward the same events, choose one forwarding path for those events.</p></details>
+  <div class="buttons"><a class="buy" href="https://store.steampowered.com/app/4328120/Discord_Bot_Engine/?utm_source=website&amp;utm_medium=web&amp;utm_campaign=bot_builder&amp;utm_content=audit-logs">Get Discord Bot Engine on Steam</a><a class="inline" href="../#editor">Explore the editor <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div><p class="note">One-time purchase for Windows, macOS and Linux. Hosting is separate.</p>
+  <h2>Try another project</h2>
+  <div class="related"><a href="moderation-bot.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Z"/><path d="m8 11 3 3 5-5"/></svg><span>Moderation commands</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a><a href="ticket-desk.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4ZM15 6v2m0 3v2m0 3v2"/></svg><span>Private support tickets</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div>
+</main>
+<footer><div class="wrap">
+  <a class="brand" href="../"><img alt="" width="40" height="40" src="../assets/mark.png">Discord Bot Engine</a>
+  <div><a href="https://discord.gg/wNCFpR6JJX">Discord</a><a href="https://www.youtube.com/@DBEDev">YouTube</a><a href="https://steamcommunity.com/app/4328120/discussions/">Support</a><a href="https://store.steampowered.com/app/4328120/Discord_Bot_Engine/?utm_source=website&amp;utm_medium=web&amp;utm_campaign=bot_builder&amp;utm_content=audit-logs_footer">Steam <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  <small>© 2026 DBE Dev. Discord Bot Engine is independent of Discord Inc.</small>
+</div></footer>
+</body></html>

@@ -179,6 +179,31 @@ html:has(dialog[open]) { overflow: hidden }
 .guide figcaption { margin-top: 14px }
 .guide .buttons { margin-top: 48px; gap: 24px }
 .guide .buttons .inline { margin: 0 }
+.guide-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px }
+.guide-head .inline { margin:0 }
+.directory h1 { margin-top:16px }
+.directory .lead { max-width:620px }
+.directory .cards { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.directory .cards h2 { font-size:clamp(21px,2.1vw,27px); letter-spacing:-.03em; margin:22px 0 12px }
+.directory .buttons { margin-top:48px }
+.directory .buttons .inline { margin:0 }
+.directory .note { margin-top:14px; font-size:14px }
+.guide { overflow-wrap:anywhere }
+.guide .prereq { font-size:16px; border-left:3px solid var(--accent); margin:28px 0; padding:12px 20px; background:#171c2c }
+.guide video { border-radius:14px; width:100% }
+.guide .portal { color:#ff98b8; text-decoration:underline; text-underline-offset:3px }
+.guide details .icon { transition:transform .2s }
+.related { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px }
+.related a { display:flex; align-items:center; gap:13px; padding:18px; border-radius:14px; background:var(--card); border:1px solid var(--rule); font-weight:700 }
+.related a:hover { background:#252a40 }
+.related .icon { color:var(--accent) }
+.related .icon:last-child { margin-left:auto }
+@media(max-width:700px) {
+  .related,.directory .cards { grid-template-columns:minmax(0,1fr) }
+  .guide h1,.directory h1 { font-size:clamp(31px,8vw,42px) }
+  .guide .lead { font-size:18px }
+  .guide .buy,.directory .buy { text-align:center; padding:10px 12px }
+}
 @media(max-width:1070px){
   .wrap { width: 91% }
   .bar .social { display: none }

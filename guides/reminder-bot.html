@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Make a Discord Reminder Bot Without Code | Discord Bot Engine</title>
+  <meta name="description" content="Set up Discord reminders with slash commands. Schedule a private DM, cancel by ID and learn what happens when your bot restarts or someone closes their DMs.">
+  <link rel="canonical" href="https://discord-bot-engine.github.io/guides/reminder-bot.html">
+  <meta name="google-site-verification" content="eJWcM6YLyKfAFdKYOLYclO2F9e0Hz5_fuCXSdKOcWtA">
+  <meta name="msvalidate.01" content="82E0CECE312678AEECCB74254F59EFA9">
+  <meta name="theme-color" content="#0c0f1b">
+  <meta property="og:url" content="https://discord-bot-engine.github.io/guides/reminder-bot.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Make a Discord Reminder Bot Without Code | Discord Bot Engine">
+  <meta property="og:description" content="Set up Discord reminders with slash commands. Schedule a private DM, cancel by ID and learn what happens when your bot restarts or someone closes their DMs.">
+  <meta property="og:image" content="https://discord-bot-engine.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Discord Bot Engine visual bot builder">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/mark.png" type="image/png">
+  <link rel="preload" href="../assets/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../index.css">
+  <script defer src="../site.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Build a Discord bot that sends personal reminders","description":"Set up Discord reminders with slash commands. Schedule a private DM, cancel by ID and learn what happens when your bot restarts or someone closes their DMs.","url":"https://discord-bot-engine.github.io/guides/reminder-bot.html","mainEntityOfPage":"https://discord-bot-engine.github.io/guides/reminder-bot.html","inLanguage":"en","author":{"@type":"Organization","name":"DBE Dev","url":"https://discord-bot-engine.github.io/"},"image":"https://discord-bot-engine.github.io/assets/share.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Discord Bot Engine","item":"https://discord-bot-engine.github.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://discord-bot-engine.github.io/guides/"},{"@type":"ListItem","position":3,"name":"Personal reminders","item":"https://discord-bot-engine.github.io/guides/reminder-bot.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><img alt="" width="40" height="40" src="../assets/mark.png">Discord Bot Engine</a>
+  <nav aria-label="Main" id="nav">
+    <a href="../#editor">Editor</a>
+    <a href="../#templates">Templates</a>
+    <a href="./">Guides</a>
+    <a href="../#faq">FAQ</a>
+  </nav>
+  <div class="social">
+    <a aria-label="YouTube channel" href="https://www.youtube.com/@DBEDev"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor" stroke="none"/><path d="M10 8.6v6.8l5.8-3.4Z" stroke="none" fill="#101321"/></svg></a>
+    <a aria-label="Discord community" href="https://discord.gg/wNCFpR6JJX"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M5 4.7 9 3l.8 1.8a17 17 0 0 1 4.4 0L15 3l4 1.7c2 2.8 3.9 7 4 12.6a15 15 0 0 1-5.8 3L16 18.2l2.4-1.6-.6-.4a13.6 13.6 0 0 1-11.6 0l-.6.4L8 18.2l-1.2 2.1a15 15 0 0 1-5.8-3C1.1 11.7 3 7.5 5 4.7Z"/><g fill="#101321" stroke="none"><ellipse cx="8.4" cy="12" rx="1.8" ry="2.2"/><ellipse cx="15.6" cy="12" rx="1.8" ry="2.2"/></g></svg></a>
+  </div>
+  <a class="buy" href="https://store.steampowered.com/app/4328120/Discord_Bot_Engine/?utm_source=website&amp;utm_medium=web&amp;utm_campaign=bot_builder&amp;utm_content=reminder-bot_header"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="11" fill="currentColor"/><g stroke="var(--btn,#111422)" stroke-width="1.7"><circle cx="15.6" cy="8.6" r="4.3"/><circle cx="15.6" cy="8.6" r="1.45" fill="var(--btn,#111422)"/><circle cx="8.7" cy="16.4" r="2.85"/><path stroke-width="2.5" d="M1 13.2l7.8 3.2m1.3-2.7 2-3.1m-.6 5 3.4-2.6"/></g></svg>Get on Steam</a>
+  <button class="toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></header>
+<main id="content" class="guide wrap">
+  <a class="inline" href="./">← All guides</a>
+  <h1>Build a Discord bot that sends personal reminders</h1>
+  <p class="lead">Give members a way to remember a scrim or a study session without filling the channel with notifications. They set a timer in the server and get a direct message when it expires.</p>
+  <p class="prereq">New to Discord Bot Engine? <a class="portal" href="first-command.html">Set up your first bot</a> before following these steps.</p>
+  <section id="step-1"><h2>1. Add the Reminders template</h2><p>Stop your bot. Open Project → <b>Add Workflows from Template</b>, choose Reminders and select <b>Preview workflows</b>. Check the three commands and the Scheduled Flow Due trigger. Adding this template enables Scheduled Flows across the project, so pending jobs from other workflows may resume when you start the bot.</p></section>
+  <section id="step-2"><h2>2. Get the commands online</h2><p>Choose Add Reminders workflows. You only need to add the template once. It works in each server where the bot runs, with no server ID to enter. Invite your bot to a test server if needed, select Start and run <code>/reminders help</code> in a server channel.</p></section>
+  <section id="step-3"><h2>3. Try a one-minute reminder</h2><p>Allow direct messages from that server. Choose <code>/reminders add</code>, set minutes to 1 and enter “Join the practice room” in text. Look for a private confirmation with a due time in UTC and a Cancel ID. Keep the bot running and check your DMs after a minute.</p></section>
+  <section id="step-4"><h2>4. Cancel a second reminder</h2><p>Create a five-minute reminder. Copy its Cancel ID, choose <code>/reminders cancel</code> in the same server and paste the full ID into id. Look for “Reminder cancelled.” Only the member who created the reminder can cancel it while it is pending.</p></section>
+  <h2>Common questions</h2>
+  <details><summary>Why can’t I add another reminder? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Wait 30 seconds between creations in the same server. Use a whole number from 1 to 10,080 minutes, up to seven days, and keep the text between 1 and 1,000 characters.</p></details>
+  <details><summary>What if the DM never arrives? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Check the bot console and your Discord DM settings. Pending timers can resume after a restart. Once the bot claims a reminder, it attempts delivery at most once. A crash or blocked DM can lose that delivery. Fix the issue and create a fresh reminder.</p></details>
+  <div class="buttons"><a class="buy" href="https://store.steampowered.com/app/4328120/Discord_Bot_Engine/?utm_source=website&amp;utm_medium=web&amp;utm_campaign=bot_builder&amp;utm_content=reminder-bot">Get Discord Bot Engine on Steam</a><a class="inline" href="../#editor">Explore the editor <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div><p class="note">One-time purchase for Windows, macOS and Linux. Hosting is separate.</p>
+  <h2>Try another project</h2>
+  <div class="related"><a href="first-command.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-10 12h8l-1 8 11-13h-9Z"/></svg><span>Your first Discord bot</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a><a href="music-bot.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V6l12-3v12M9 10l12-3"/><ellipse cx="6" cy="17" rx="3" ry="2.7"/><ellipse cx="18" cy="15" rx="3" ry="2.7"/></svg><span>Music in voice channels</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div>
+</main>
+<footer><div class="wrap">
+  <a class="brand" href="../"><img alt="" width="40" height="40" src="../assets/mark.png">Discord Bot Engine</a>
+  <div><a href="https://discord.gg/wNCFpR6JJX">Discord</a><a href="https://www.youtube.com/@DBEDev">YouTube</a><a href="https://steamcommunity.com/app/4328120/discussions/">Support</a><a href="https://store.steampowered.com/app/4328120/Discord_Bot_Engine/?utm_source=website&amp;utm_medium=web&amp;utm_campaign=bot_builder&amp;utm_content=reminder-bot_footer">Steam <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  <small>© 2026 DBE Dev. Discord Bot Engine is independent of Discord Inc.</small>
+</div></footer>
+</body></html>

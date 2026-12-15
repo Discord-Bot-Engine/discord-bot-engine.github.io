@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discord welcome bot with auto roles | Discord Bot Engine</title>
+  <meta name="description" content="Set up a Discord welcome bot without code. Greet each new member by name, add an optional starter role and choose a different channel for each server.">
+  <link rel="canonical" href="https://discord-bot-engine.github.io/guides/welcome-bot.html">
+  <meta name="google-site-verification" content="eJWcM6YLyKfAFdKYOLYclO2F9e0Hz5_fuCXSdKOcWtA">
+  <meta name="msvalidate.01" content="82E0CECE312678AEECCB74254F59EFA9">
+  <meta name="theme-color" content="#0c0f1b">
+  <meta property="og:url" content="https://discord-bot-engine.github.io/guides/welcome-bot.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Discord welcome bot with auto roles | Discord Bot Engine">
+  <meta property="og:description" content="Set up a Discord welcome bot without code. Greet each new member by name, add an optional starter role and choose a different channel for each server.">
+  <meta property="og:image" content="https://discord-bot-engine.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Discord Bot Engine visual bot builder">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/mark.png" type="image/png">
+  <link rel="preload" href="../assets/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../index.css">
+  <script defer src="../site.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Welcome new Discord members and assign a role","description":"Set up a Discord welcome bot without code. Greet each new member by name, add an optional starter role and choose a different channel for each server.","url":"https://discord-bot-engine.github.io/guides/welcome-bot.html","mainEntityOfPage":"https://discord-bot-engine.github.io/guides/welcome-bot.html","inLanguage":"en","author":{"@type":"Organization","name":"DBE Dev","url":"https://discord-bot-engine.github.io/"},"image":"https://discord-bot-engine.github.io/assets/share.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Discord Bot Engine","item":"https://discord-bot-engine.github.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://discord-bot-engine.github.io/guides/"},{"@type":"ListItem","position":3,"name":"Welcome messages and auto roles","item":"https://discord-bot-engine.github.io/guides/welcome-bot.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><img alt="" width="40" height="40" src="../assets/mark.png">Discord Bot Engine</a>
+  <nav aria-label="Main" id="nav">
+    <a href="../#editor">Editor</a>
+    <a href="../#templates">Templates</a>
+    <a href="./">Guides</a>
+    <a href="../#faq">FAQ</a>
+  </nav>
+  <div class="social">
+    <a aria-label="YouTube channel" href="https://www.youtube.com/@DBEDev"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor" stroke="none"/><path d="M10 8.6v6.8l5.8-3.4Z" stroke="none" fill="#101321"/></svg></a>
+    <a aria-label="Discord community" href="https://discord.gg/wNCFpR6JJX"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M5 4.7 9 3l.8 1.8a17 17 0 0 1 4.4 0L15 3l4 1.7c2 2.8 3.9 7 4 12.6a15 15 0 0 1-5.8 3L16 18.2l2.4-1.6-.6-.4a13.6 13.6 0 0 1-11.6 0l-.6.4L8 18.2l-1.2 2.1a15 15 0 0 1-5.8-3C1.1 11.7 3 7.5 5 4.7Z"/><g fill="#101321" stroke="none"><ellipse cx="8.4" cy="12" rx="1.8" ry="2.2"/><ellipse cx="15.6" cy="12" rx="1.8" ry="2.2"/></g></svg></a>
+  </div>
+  <a class="buy" href="https://store.steampowered.com/app/4328120/Discord_Bot_Engine/?utm_source=website&amp;utm_medium=web&amp;utm_campaign=bot_builder&amp;utm_content=welcome-bot_header"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="11" fill="currentColor"/><g stroke="var(--btn,#111422)" stroke-width="1.7"><circle cx="15.6" cy="8.6" r="4.3"/><circle cx="15.6" cy="8.6" r="1.45" fill="var(--btn,#111422)"/><circle cx="8.7" cy="16.4" r="2.85"/><path stroke-width="2.5" d="M1 13.2l7.8 3.2m1.3-2.7 2-3.1m-.6 5 3.4-2.6"/></g></svg>Get on Steam</a>
+  <button class="toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></header>
+<main id="content" class="guide wrap">
+  <a class="inline" href="./">← All guides</a>
+  <h1>Welcome new Discord members and assign a role</h1>
+  <p class="lead">Give new members a place to start. When someone joins your server, your bot can mention them in <code>#welcome</code>, point them toward the rules and give them a Member role.</p>
+  <p class="prereq">New to Discord Bot Engine? <a class="portal" href="first-command.html">Set up your first bot</a> before following these steps.</p>
+  <section id="step-1"><h2>1. Pick a place for the greeting</h2><p>In a test server where you’ve invited your bot, create a regular text channel called <code>#welcome</code>. Make it visible to new members and give the bot View Channel and Send Messages there. Enable Developer Mode in Discord so you can copy the server and channel IDs.</p></section>
+  <section id="step-2"><h2>2. Add Welcome &amp; Auto Roles</h2><p>Stop your bot in Discord Bot Engine. Open Project → <b>Add Workflows from Template</b> and select Welcome &amp; Auto Roles. For a setup entirely in the editor, turn off the dashboard checkbox. Paste the IDs into First server ID and Welcome text channel ID.</p></section>
+  <section id="step-3"><h2>3. Write the message</h2><p>In Welcome message, try “Hey <code>{member}</code>, welcome to <code>{server}</code>! Start in <code>#rules</code>.” The bot replaces <code>{member}</code> with a mention of the person who joined and <code>{server}</code> with your server’s name. Only that new member can get a ping from the greeting.</p></section>
+  <section id="step-4"><h2>4. Decide whether to add a role</h2><p>Leave Optional starter role ID empty for a greeting alone. To give newcomers a Member role, copy its ID into that field, give the bot Manage Roles and move the bot’s highest role above Member. Choose <b>Preview workflows</b>, review the channel and intent changes, then select Add Welcome &amp; Auto Roles workflows.</p></section>
+  <section id="step-5"><h2>5. Turn on join events and check the result</h2><p>The template enables Server Members Intent in the project. Open your application’s Bot page in the <a class="portal" href="https://discord.com/developers/applications">Discord Developer Portal</a> and enable the same intent there. Save, start the bot and run <code>/welcome help</code> in your server. Ask a friend to join. Look for their greeting in <code>#welcome</code> and check their profile for the optional role.</p></section>
+  <h2>Common questions</h2>
+  <details><summary>Why does /welcome help work but nobody gets a greeting? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>The command explains the setup. Only a new human member joining triggers the greeting. Check both intent switches, restart the bot and confirm it can send messages in the configured channel. The console reports delivery failures.</p></details>
+  <details><summary>Can another server use its own greeting? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Yes. Add a row in Extensions → Workflow Settings under Welcome &amp; Auto Roles servers and restart the bot. If dashboard setup is enabled and OAuth is configured, a server manager can save settings there instead.</p></details>
+  <div class="buttons"><a class="buy" href="https://store.steampowered.com/app/4328120/Discord_Bot_Engine/?utm_source=website&amp;utm_medium=web&amp;utm_campaign=bot_builder&amp;utm_content=welcome-bot">Get Discord Bot Engine on Steam</a><a class="inline" href="../#editor">Explore the editor <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div><p class="note">One-time purchase for Windows, macOS and Linux. Hosting is separate.</p>
+  <h2>Try another project</h2>
+  <div class="related"><a href="animated-welcome-card.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-4 3 2 5-6 5 5"/></svg><span>Animated welcome cards</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a><a href="reaction-free-roles.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v9l9 9 9-9-9-9Z"/><circle cx="8" cy="8" r="1.5"/></svg><span>Self-service roles</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div>
+</main>
+<footer><div class="wrap">
+  <a class="brand" href="../"><img alt="" width="40" height="40" src="../assets/mark.png">Discord Bot Engine</a>
+  <div><a href="https://discord.gg/wNCFpR6JJX">Discord</a><a href="https://www.youtube.com/@DBEDev">YouTube</a><a href="https://steamcommunity.com/app/4328120/discussions/">Support</a><a href="https://store.steampowered.com/app/4328120/Discord_Bot_Engine/?utm_source=website&amp;utm_medium=web&amp;utm_campaign=bot_builder&amp;utm_content=welcome-bot_footer">Steam <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  <small>© 2026 DBE Dev. Discord Bot Engine is independent of Discord Inc.</small>
+</div></footer>
+</body></html>

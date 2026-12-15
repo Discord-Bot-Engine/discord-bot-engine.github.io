@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Discord Bot Engine | Visual Discord Bot Maker for PC & Mac</title>
+  <title>Discord Bot Engine | No-Code Discord Bot Maker</title>
   <meta name="description" content="Build a Discord bot without code. Start with a template, test commands locally, and run music, private tickets and moderation across your servers.">
   <link rel="canonical" href="https://discord-bot-engine.github.io/">
   <meta name="google-site-verification" content="eJWcM6YLyKfAFdKYOLYclO2F9e0Hz5_fuCXSdKOcWtA">
@@ -11,7 +11,7 @@
   <meta name="theme-color" content="#0c0f1b">
   <meta property="og:url" content="https://discord-bot-engine.github.io/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Discord Bot Engine | Visual Discord Bot Maker for PC & Mac">
+  <meta property="og:title" content="Discord Bot Engine | No-Code Discord Bot Maker">
   <meta property="og:description" content="Build a Discord bot without code. Start with a template, test commands locally, and run music, private tickets and moderation across your servers.">
   <meta property="og:image" content="https://discord-bot-engine.github.io/assets/share.jpg">
   <meta property="og:image:alt" content="Discord Bot Engine visual bot builder">
@@ -20,6 +20,7 @@
   <link rel="preload" href="assets/jakarta.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="index.css">
   <script defer src="site.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","url":"https://discord-bot-engine.github.io/","name":"Discord Bot Engine","inLanguage":"en","publisher":{"@type":"Organization","name":"DBE Dev","url":"https://discord-bot-engine.github.io/","logo":"https://discord-bot-engine.github.io/assets/mark.png","sameAs":["https://www.youtube.com/@DBEDev","https://github.com/Discord-Bot-Engine"]}}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Discord Bot Engine","url":"https://discord-bot-engine.github.io/","operatingSystem":"Windows, macOS, Linux","applicationCategory":"DeveloperApplication","softwareVersion":"2.0.0","description":"Build a Discord bot without code. Start with a template, test commands locally, and run music, private tickets and moderation across your servers.","downloadUrl":"https://store.steampowered.com/app/4328120/Discord_Bot_Engine/","screenshot":"https://discord-bot-engine.github.io/assets/editor.webp","image":"https://discord-bot-engine.github.io/assets/share.jpg"}</script>
 </head>
 <body id="top">
@@ -29,7 +30,7 @@
   <nav aria-label="Main" id="nav">
     <a href="#editor">Editor</a>
     <a href="#templates">Templates</a>
-    <a href="#guides">Guides</a>
+    <a href="guides/">Guides</a>
     <a href="#faq">FAQ</a>
   </nav>
   <div class="social">
@@ -116,23 +117,23 @@
         <div class="cmd"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V6l12-3v12M9 10l12-3"/><ellipse cx="6" cy="17" rx="3" ry="2.7"/><ellipse cx="18" cy="15" rx="3" ry="2.7"/></svg><code>/music play</code></div>
       </article>
       <article id="example-2" class="example" hidden>
-        <div><h3>Welcome & Auto Roles</h3><p>Greet new members by name, mention the server and give them a starter role.</p><p>The greeting is editable. Enable the Server Members intent in Discord.</p></div>
+        <div><h3>Welcome & Auto Roles</h3><p>Greet new members by name, mention the server and give them a starter role.</p><p>The greeting is editable. Enable the Server Members intent in Discord.</p><a class="inline" href="guides/welcome-bot.html">Read the setup guide <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div>
         <div class="cmd"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-5h4a6 6 0 0 1 6 5v2m1-15v6m-3-3h6"/></svg><code>Member Joined</code></div>
       </article>
       <article id="example-3" class="example" hidden>
-        <div><h3>Moderation</h3><p>Let moderators time out members, lift timeouts and kick users with built-in permission and role checks.</p><p>Customize replies and choose who can use each command.</p></div>
+        <div><h3>Moderation</h3><p>Let moderators time out members, lift timeouts and kick users with built-in permission and role checks.</p><p>Customize replies and choose who can use each command.</p><a class="inline" href="guides/moderation-bot.html">Read the setup guide <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div>
         <div class="cmd"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Z"/><path d="m8 11 3 3 5-5"/></svg><code>/moderation timeout</code></div>
       </article>
       <article id="example-4" class="example" hidden>
-        <div><h3>Self-service Roles</h3><p>Let members browse, choose and leave roles from a list you control.</p><p>Choose up to 20 eligible roles per server.</p></div>
+        <div><h3>Self-service Roles</h3><p>Let members browse, choose and leave roles from a list you control.</p><p>Choose up to 20 eligible roles per server.</p><a class="inline" href="guides/reaction-free-roles.html">Read the setup guide <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div>
         <div class="cmd"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v9l9 9 9-9-9-9Z"/><circle cx="8" cy="8" r="1.5"/></svg><code>/roles join</code></div>
       </article>
       <article id="example-5" class="example" hidden>
-        <div><h3>Reminders</h3><p>Send a personal reminder by DM in 1 minute to 7 days. Only its creator can cancel it.</p><p>Keep the bot online and make sure members allow direct messages.</p></div>
+        <div><h3>Reminders</h3><p>Send a personal reminder by DM in 1 minute to 7 days. Only its creator can cancel it.</p><p>Keep the bot online and make sure members allow direct messages.</p><a class="inline" href="guides/reminder-bot.html">Read the setup guide <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div>
         <div class="cmd"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><code>/reminders add</code></div>
       </article>
       <article id="example-6" class="example" hidden>
-        <div><h3>Audit Logging</h3><p>Give authorized staff a private view of recent audit entries and forward selected events to a staff channel.</p><p>Choose events and a private destination for each server.</p></div>
+        <div><h3>Audit Logging</h3><p>Give authorized staff a private view of recent audit entries and forward selected events to a staff channel.</p><p>Choose events and a private destination for each server.</p><a class="inline" href="guides/audit-logs.html">Read the setup guide <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div>
         <div class="cmd"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h12M9 12h12M9 18h12M3 6h1m-1 6h1m-1 6h1"/></svg><code>/audit recent</code></div>
       </article>
     </div>
@@ -141,7 +142,7 @@
     <div class="duo">
       <div><div class="eyebrow">Image builder</div><h2>Make it personal.</h2>
       <p>Turn a member’s name into an animated welcome card. Style the text, add a fade and attach the WebP to a reply.</p>
-      <button class="inline" id="replay"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7Q6 3.3 7.6 4.2L20 11.5q1 .6 0 1.2L7.5 20Q6 20.8 6 19Z" fill="currentColor" stroke="none"/></svg> Replay animation</button></div>
+      <button class="inline" id="replay"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.7Q6 3.3 7.6 4.2L20 11.5q1 .6 0 1.2L7.5 20Q6 20.8 6 19Z" fill="currentColor" stroke="none"/></svg> Replay animation</button><a class="inline" href="guides/animated-welcome-card.html">Build a welcome card <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div>
       <video id="welcome" aria-label="An animated card made in Discord Bot Engine welcomes Skyler to Northwind Studio." width="960" height="540" muted playsinline preload="none" poster="assets/welcome.webp" src="assets/welcome.mp4"></video>
     </div>
     <div class="duo">
@@ -149,12 +150,12 @@
       <a href="assets/dashboard.webp" data-zoom class="shot" aria-label="Enlarge dashboard screenshot"><img src="assets/dashboard.webp" loading="lazy" width="1560" height="878" alt="The Ticket Desk inbox selector in the server dashboard"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6m0 6 7-7m4-4 7-7"/></svg></span></a>
     </div>
     <div class="duo">
-      <div><div class="eyebrow">Extensions &amp; Marketplace</div><h2>Go beyond the basics.</h2><p>Reward active members with XP, set up a starboard or create temporary voice channels. Browse plugins and themes in the Marketplace.</p></div>
+      <div><div class="eyebrow">Extensions &amp; Marketplace</div><h2>Go beyond the basics.</h2><p>Reward active members with XP, set up a starboard or create temporary voice channels. Browse plugins and themes in the Marketplace.</p><a class="inline" href="guides/xp-levels.html">Set up XP and level-up cards <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div>
       <a class="shot" href="assets/marketplace.webp" data-zoom aria-label="Enlarge marketplace screenshot"><img src="assets/marketplace.webp" loading="lazy" width="1560" height="878" alt="The plugin marketplace with search and filtering"><span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6m0 6 7-7m4-4 7-7"/></svg></span></a>
     </div>
   </section>
   <section class="wrap section guides" id="guides">
-    <div class="eyebrow">Guides</div><h2>Make your first bot.</h2>
+    <div class="eyebrow">Guides</div><div class="guide-head"><h2>Make your first bot.</h2><a class="inline" href="guides/">Browse all 10 guides <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div>
     <div class="cards"><a href="guides/first-command.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-10 12h8l-1 8 11-13h-9Z"/></svg><h3>Build your first Discord bot without code</h3><p>Start with /hello and test a personalized reply on your computer.</p><span>Read guide <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
     <a href="guides/ticket-desk.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4ZM15 6v2m0 3v2m0 3v2"/></svg><h3>Make a Discord ticket bot</h3><p>Set up private threads, a staff inbox and optional transcripts.</p><span>Read guide <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a>
     <a href="guides/music-bot.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 17V6l12-3v12M9 10l12-3"/><ellipse cx="6" cy="17" rx="3" ry="2.7"/><ellipse cx="18" cy="15" rx="3" ry="2.7"/></svg><h3>Build a Discord music bot</h3><p>Create a queue and control playback from a voice channel.</p><span>Read guide <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></span></a></div>

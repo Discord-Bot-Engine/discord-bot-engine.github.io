@@ -1,7 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://discord-bot-engine.github.io/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://discord-bot-engine.github.io/guides/</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://discord-bot-engine.github.io/guides/first-command.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://discord-bot-engine.github.io/guides/animated-welcome-card.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://discord-bot-engine.github.io/guides/ticket-desk.html</loc><lastmod>2026-12-15</lastmod></url>
   <url><loc>https://discord-bot-engine.github.io/guides/music-bot.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://discord-bot-engine.github.io/guides/welcome-bot.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://discord-bot-engine.github.io/guides/reaction-free-roles.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://discord-bot-engine.github.io/guides/xp-levels.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://discord-bot-engine.github.io/guides/moderation-bot.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://discord-bot-engine.github.io/guides/audit-logs.html</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://discord-bot-engine.github.io/guides/reminder-bot.html</loc><lastmod>2026-12-15</lastmod></url>
 </urlset>

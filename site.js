@@ -4,6 +4,24 @@ const nav = one('#nav');
 const toggle = one('.toggle');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
+// Preserve the entry channel across guide clicks. Only these public labels
+// can reach Steam. No cookies, stored identifiers or raw referrers.
+const channel = new URLSearchParams(location.search).get('ref');
+if (['youtube', 'itch', 'alternativeto'].includes(channel)) {
+  for (const link of all('a[href]')) {
+    const url = new URL(link.href);
+    if (url.origin === 'https://store.steampowered.com' && url.searchParams.get('utm_source') === 'website') {
+      url.searchParams.set('utm_term', channel);
+    } else if (url.origin === location.origin && !link.getAttribute('href').startsWith('#') &&
+               (url.pathname === '/' || /^\/guides\/(?:[a-z-]+\.html)?$/.test(url.pathname))) {
+      url.searchParams.set('ref', channel);
+    } else {
+      continue;
+    }
+    link.href = url.href;
+  }
+}
+
 function menu(open) {
   nav.classList.toggle('open', open);
   toggle.setAttribute('aria-expanded', String(open));

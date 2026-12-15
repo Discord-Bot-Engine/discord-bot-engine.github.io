@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Self-assign Discord roles with /roles | Discord Bot Engine</title>
+  <meta name="description" content="Build a Discord self-role bot without code. Set up /roles list, /roles join and /roles leave for opt-in notifications, interests and event groups.">
+  <link rel="canonical" href="https://discord-bot-engine.github.io/guides/reaction-free-roles.html">
+  <meta name="google-site-verification" content="eJWcM6YLyKfAFdKYOLYclO2F9e0Hz5_fuCXSdKOcWtA">
+  <meta name="msvalidate.01" content="82E0CECE312678AEECCB74254F59EFA9">
+  <meta name="theme-color" content="#0c0f1b">
+  <meta property="og:url" content="https://discord-bot-engine.github.io/guides/reaction-free-roles.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Self-assign Discord roles with /roles | Discord Bot Engine">
+  <meta property="og:description" content="Build a Discord self-role bot without code. Set up /roles list, /roles join and /roles leave for opt-in notifications, interests and event groups.">
+  <meta property="og:image" content="https://discord-bot-engine.github.io/assets/share.jpg">
+  <meta property="og:image:alt" content="Discord Bot Engine visual bot builder">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/mark.png" type="image/png">
+  <link rel="preload" href="../assets/jakarta.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../index.css">
+  <script defer src="../site.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"TechArticle","headline":"Let members choose their own Discord roles","description":"Build a Discord self-role bot without code. Set up /roles list, /roles join and /roles leave for opt-in notifications, interests and event groups.","url":"https://discord-bot-engine.github.io/guides/reaction-free-roles.html","mainEntityOfPage":"https://discord-bot-engine.github.io/guides/reaction-free-roles.html","inLanguage":"en","author":{"@type":"Organization","name":"DBE Dev","url":"https://discord-bot-engine.github.io/"},"image":"https://discord-bot-engine.github.io/assets/share.jpg"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Discord Bot Engine","item":"https://discord-bot-engine.github.io/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://discord-bot-engine.github.io/guides/"},{"@type":"ListItem","position":3,"name":"Self-service roles","item":"https://discord-bot-engine.github.io/guides/reaction-free-roles.html"}]}]}</script>
+</head>
+<body id="top">
+<a class="skip" href="#content">Skip to content</a>
+<header><div class="wrap bar">
+  <a class="brand" href="../"><img alt="" width="40" height="40" src="../assets/mark.png">Discord Bot Engine</a>
+  <nav aria-label="Main" id="nav">
+    <a href="../#editor">Editor</a>
+    <a href="../#templates">Templates</a>
+    <a href="./">Guides</a>
+    <a href="../#faq">FAQ</a>
+  </nav>
+  <div class="social">
+    <a aria-label="YouTube channel" href="https://www.youtube.com/@DBEDev"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4" fill="currentColor" stroke="none"/><path d="M10 8.6v6.8l5.8-3.4Z" stroke="none" fill="#101321"/></svg></a>
+    <a aria-label="Discord community" href="https://discord.gg/wNCFpR6JJX"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M5 4.7 9 3l.8 1.8a17 17 0 0 1 4.4 0L15 3l4 1.7c2 2.8 3.9 7 4 12.6a15 15 0 0 1-5.8 3L16 18.2l2.4-1.6-.6-.4a13.6 13.6 0 0 1-11.6 0l-.6.4L8 18.2l-1.2 2.1a15 15 0 0 1-5.8-3C1.1 11.7 3 7.5 5 4.7Z"/><g fill="#101321" stroke="none"><ellipse cx="8.4" cy="12" rx="1.8" ry="2.2"/><ellipse cx="15.6" cy="12" rx="1.8" ry="2.2"/></g></svg></a>
+  </div>
+  <a class="buy" href="https://store.steampowered.com/app/4328120/Discord_Bot_Engine/?utm_source=website&amp;utm_medium=web&amp;utm_campaign=bot_builder&amp;utm_content=reaction-free-roles_header"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="11" fill="currentColor"/><g stroke="var(--btn,#111422)" stroke-width="1.7"><circle cx="15.6" cy="8.6" r="4.3"/><circle cx="15.6" cy="8.6" r="1.45" fill="var(--btn,#111422)"/><circle cx="8.7" cy="16.4" r="2.85"/><path stroke-width="2.5" d="M1 13.2l7.8 3.2m1.3-2.7 2-3.1m-.6 5 3.4-2.6"/></g></svg>Get on Steam</a>
+  <button class="toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></header>
+<main id="content" class="guide wrap">
+  <a class="inline" href="./">← All guides</a>
+  <h1>Let members choose their own Discord roles</h1>
+  <p class="lead">Let members opt into Game Night announcements with a slash command and leave the group whenever they like. You decide which roles they can choose in each server.</p>
+  <p class="prereq">New to Discord Bot Engine? <a class="portal" href="first-command.html">Set up your first bot</a> before following these steps.</p>
+  <section id="step-1"><h2>1. Create a role for Game Night</h2><p>In a test server, create a Game Night role. Review its channel access so anyone who joins can safely see those channels. Give your bot Manage Roles and place its highest role above Game Night. Enable Developer Mode in Discord and copy the server ID and the role ID.</p></section>
+  <section id="step-2"><h2>2. Choose the Self-service Roles template</h2><p>Stop the bot, open Project → <b>Add Workflows from Template</b> and select Self-service Roles. To manage the list in the editor, clear the dashboard checkbox. Paste the server ID into First server ID to reveal the role controls.</p></section>
+  <section id="step-3"><h2>3. Build your list of choices</h2><p>Under Allowed role IDs, choose Add role and paste the Game Night ID. Repeat for other groups, using one ID per row. Each server can have 1–20 distinct roles. Choose <b>Preview workflows</b>, review the four commands and click Add Self-service Roles workflows.</p></section>
+  <section id="step-4"><h2>4. Join and leave a role</h2><p>Start the bot and run <code>/roles list</code> in the configured server. Look for Game Night. Run <code>/roles join</code>, choose Game Night in the role field and check your server profile after the “Role added.” reply. Repeat with <code>/roles leave</code> and confirm that the role disappears.</p></section>
+  <section id="step-5"><h2>5. Check the boundary</h2><p>Try <code>/roles join</code> with a harmless test role you left off the list. The bot should refuse the request and leave your roles unchanged. If only certain members should be eligible, add a permission check to the editable join workflow before offering the command to your community.</p></section>
+  <h2>Common questions</h2>
+  <details><summary>Why is a role listed but impossible to join? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>The list reflects your configuration. Joining or leaving checks the current Discord role again. Check Manage Roles and the role order. The template refuses @everyone, managed roles and roles with administrative or moderation powers.</p></details>
+  <details><summary>Why does the bot say Self-service Roles is not set up here? <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary><p>Each server needs its own list. In Extensions → Workflow Settings, add the server under Self-service Roles servers and enter its role IDs separated by commas. Restart the bot, then run <code>/roles help</code> in that server.</p></details>
+  <div class="buttons"><a class="buy" href="https://store.steampowered.com/app/4328120/Discord_Bot_Engine/?utm_source=website&amp;utm_medium=web&amp;utm_campaign=bot_builder&amp;utm_content=reaction-free-roles">Get Discord Bot Engine on Steam</a><a class="inline" href="../#editor">Explore the editor <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div><p class="note">One-time purchase for Windows, macOS and Linux. Hosting is separate.</p>
+  <h2>Try another project</h2>
+  <div class="related"><a href="welcome-bot.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="8" r="4"/><path d="M2 21v-2a6 6 0 0 1 6-5h4a6 6 0 0 1 6 5v2m1-15v6m-3-3h6"/></svg><span>Welcome messages and auto roles</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a><a href="moderation-bot.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5Z"/><path d="m8 11 3 3 5-5"/></svg><span>Moderation commands</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-6-6 6 6-6 6"/></svg></a></div>
+</main>
+<footer><div class="wrap">
+  <a class="brand" href="../"><img alt="" width="40" height="40" src="../assets/mark.png">Discord Bot Engine</a>
+  <div><a href="https://discord.gg/wNCFpR6JJX">Discord</a><a href="https://www.youtube.com/@DBEDev">YouTube</a><a href="https://steamcommunity.com/app/4328120/discussions/">Support</a><a href="https://store.steampowered.com/app/4328120/Discord_Bot_Engine/?utm_source=website&amp;utm_medium=web&amp;utm_campaign=bot_builder&amp;utm_content=reaction-free-roles_footer">Steam <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+  <small>© 2026 DBE Dev. Discord Bot Engine is independent of Discord Inc.</small>
+</div></footer>
+</body></html>
